@@ -1,0 +1,25 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /school360/
+
+# The staff web app lives at the URL /app, which shares its name with the code folder app/.
+# Apache must not add a slash to /app, and no real file inside the internal folders
+# is ever served; everything else goes to the front controller.
+<If "%{REQUEST_URI} =~ m#/app$#">
+    DirectorySlash Off
+</If>
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(app|storage|database|tests)/ - [F,L]
+RewriteRule ^(storage|database|tests)(/|$) - [F,L]
+<FilesMatch "^(config(\.local)?\.php|README\.md)$">
+    Require all denied
+</FilesMatch>
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 30 days"
+    ExpiresByType application/javascript "access plus 30 days"
+</IfModule>

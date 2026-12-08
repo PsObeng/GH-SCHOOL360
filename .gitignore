@@ -1,0 +1,17 @@
+# Secrets — never commit (local overrides; real secrets come from environment variables)
+config.local.php
+.env
+
+# Private data: logs, uploaded documents and the test-database token. Only the folder layout and the web-blocking .htaccess are kept.
+/storage/**
+!/storage/
+!/storage/.htaccess
+!/storage/*/
+!/storage/*/.gitkeep
+!/storage/*/*/
+!/storage/*/*/.gitkeep
+
+# Editor/OS leftovers
+*.bak
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+<div class="page-h"><div><h1>Lessons &amp; homework</h1><p>Homework, lesson notes and projects — visible to parents and JHS pupils on the portal.</p></div></div>
+<div class="grid g3">
+<div class="dlg" id="dlg-hw" hidden role="dialog" aria-modal="true" aria-labelledby="dlg-hw-t" data-add="＋ Set homework / note"><form class="box slim" method="post"><?= csrf_field() ?><div class="mh"><b id="dlg-hw-t">Set homework / note</b><button type="button" class="btn sm ghost dlgx" data-dlg-close aria-label="Close">✕</button></div><div class="mb"><div class="field"><label>Class</label><select name="class_id" required><?= opt($classes, '') ?></select></div>
+  <div class="field"><label>Subject</label><select name="subject_id" required><?= opt($subjects, '') ?></select></div>
+  <div class="field"><label>Type</label><select name="kind"><?= opt(['Homework', 'Lesson note', 'Project'], 'Homework') ?></select></div>
+  <div class="field"><label class="req">Title</label><input name="title" required></div>
+  <div class="field"><label>Details</label><textarea name="details"></textarea></div>
+  <div class="field"><label>Due date</label><input type="date" name="due_on"></div></div><div class="mf"><button type="button" class="btn" data-dlg-close>Cancel</button><button class="btn pri">Publish</button></div></form></div>
+<div class="card flush" style="grid-column:span 2"><h2>Recent</h2><div class="tablewrap"><table class="t"><thead><tr><th>Set</th><th>Class · Subject</th><th>Title</th><th>Due</th><th>By</th><th></th></tr></thead><tbody>
+<?php foreach ($list as $h): ?><tr><td class="small nowrap"><?= fdate($h['set_on'], 'j M') ?></td><td><?= e($h['class_name']) ?><br><span class="small muted"><?= e($h['subject']) ?></span></td><td><b><?= e($h['title']) ?></b> <span class="pill pill-neutral"><?= e($h['kind']) ?></span><?= $h['details'] ? '<br><span class="small">' . e($h['details']) . '</span>' : '' ?></td><td class="small nowrap"><?= $h['due_on'] ? ($h['due_on'] < today() ? '<span style="color:var(--muted)">' . fdate($h['due_on'], 'j M') . '</span>' : '<b>' . fdate($h['due_on'], 'D j M') . '</b>') : '—' ?></td><td class="small"><?= e($h['teacher']) ?></td>
+<td><form method="post" action="<?= url('app/lessons/' . $h['id']) ?>" data-confirm="Remove this item?"><?= csrf_field() ?><input type="hidden" name="do" value="delete"><button class="btn sm ghost" aria-label="Remove">✕</button></form></td></tr><?php endforeach; ?>
+<?php if (!$list): ?><tr><td colspan="6" class="empty">Nothing set yet.</td></tr><?php endif; ?></tbody></table></div></div></div>

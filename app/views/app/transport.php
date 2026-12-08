@@ -1,0 +1,31 @@
+<?php $ed = can('trn.edit'); $soon = date('Y-m-d', strtotime('+30 days')); $doc = function ($d) use ($soon) { return $d ? fdate($d) . ' ' . ($d < today() ? pill('Expired') : ($d <= $soon ? pill('Expiring') : '')) : '—'; }; ?>
+<div class="page-h"><div><h1>Transport</h1><p>School bus routes, vehicles and riders. Transport fees come from each route and are added to the next term invoice.</p></div></div>
+<div class="grid g2">
+<div class="card flush"><h2>Routes</h2><div class="tablewrap"><table class="t"><thead><tr><th>Route</th><th>Vehicle</th><th>Times</th><th class="num">Fee/term</th><th>Riders</th></tr></thead><tbody>
+<?php foreach ($routes as $r): ?><tr><td><a href="?route=<?= $r['id'] ?>"><b><?= e($r['name']) ?></b></a><br><span class="small muted"><?= e($r['stops'] ?? '') ?></span></td><td class="mono small"><?= e($r['reg_no'] ?? '—') ?></td><td class="small nowrap"><?= e(($r['am_time'] ?? '—') . ' / ' . ($r['pm_time'] ?? '—')) ?></td><td class="num"><?= ghs($r['fee_p']) ?></td><td style="min-width:120px"><?= $r['seats'] ? meter(pct($r['riders'], $r['seats']), $r['name']) : '' ?><span class="small"><?= (int) $r['riders'] ?>/<?= (int) ($r['seats'] ?? 0) ?></span></td></tr><?php endforeach; ?>
+<?php if (!$routes): ?><tr><td colspan="5" class="empty">No routes.</td></tr><?php endif; ?></tbody></table></div></div>
+<div class="card flush"><h2>Vehicles</h2><div class="tablewrap"><table class="t"><thead><tr><th>Vehicle</th><th>Driver</th><th>Insurance</th><th>Roadworthy</th><th>Service</th><th>Status</th></tr></thead><tbody>
+<?php foreach ($vehicles as $v): ?><tr><td><b class="mono"><?= e($v['reg_no']) ?></b><br><span class="small"><?= e($v['make']) ?> · <?= (int) $v['seats'] ?> seats</span></td><td class="small"><?= e($v['driver'] ?? '—') ?></td><td class="small"><?= $doc($v['insurance_expiry']) ?></td><td class="small"><?= $doc($v['roadworthy_expiry']) ?></td><td class="small"><?= $doc($v['next_service']) ?></td><td><?= pill($v['status']) ?></td></tr><?php endforeach; ?>
+</tbody></table></div></div>
+</div>
+
+<?php if ($rid): ?><div class="card flush" style="margin-top:16px"><div class="card-h"><h2 style="margin:0">Riders — <?= e(array_column($routes, 'name', 'id')[$rid] ?? '') ?></h2><span class="small muted"><?= count($riders) ?> pupil(s)</span></div><div class="tablewrap"><table class="t"><tbody>
+<?php foreach ($riders as $p): ?><tr><td><a href="<?= url('app/pupils/' . $p['id']) ?>"><?= e($p['first_name'] . ' ' . $p['last_name']) ?></a></td><td><?= e($p['class_name']) ?></td><td><?php if ($ed): ?><form method="post" data-confirm="Remove from this route?"><?= csrf_field() ?><input type="hidden" name="do" value="assign"><input type="hidden" name="pupil_id" value="<?= $p['id'] ?>"><input type="hidden" name="route_id" value=""><button class="btn sm">Remove</button></form><?php endif; ?></td></tr><?php endforeach; ?>
+<?php if (!$riders): ?><tr><td class="empty">No riders on this route.</td></tr><?php endif; ?></tbody></table></div></div><?php endif; ?>
+
+<?php if ($ed): ?>
+<div class="grid g3" style="margin-top:16px">
+<div class="dlg" id="dlg-assign" hidden role="dialog" aria-modal="true" aria-labelledby="dlg-assign-t" data-add="＋ Assign pupil"><form class="box slim" method="post"><?= csrf_field() ?><div class="mh"><b id="dlg-assign-t">Assign pupil to route</b><button type="button" class="btn sm ghost dlgx" data-dlg-close aria-label="Close">✕</button></div><div class="mb"><input type="hidden" name="do" value="assign">
+  <div class="field"><label class="req">Pupil</label><?= pupil_select('pupil_id', '', 'ta') ?></div>
+  <div class="field"><label>Route</label><select name="route_id"><?= opt($routes, $rid, 'id', 'name', 'No transport') ?></select></div></div><div class="mf"><button type="button" class="btn" data-dlg-close>Cancel</button><button class="btn pri">Save</button></div></form></div>
+<div class="dlg" id="dlg-route" hidden role="dialog" aria-modal="true" aria-labelledby="dlg-route-t" data-add="＋ Add route"><form class="box slim" method="post"><?= csrf_field() ?><div class="mh"><b id="dlg-route-t">Add route</b><button type="button" class="btn sm ghost dlgx" data-dlg-close aria-label="Close">✕</button></div><div class="mb"><input type="hidden" name="do" value="route">
+  <div class="field"><label class="req">Name</label><input name="name" required></div><div class="field"><label>Vehicle</label><select name="vehicle_id"><?= opt($vehicles, '', 'id', 'reg_no', '—') ?></select></div>
+  <div class="grid g3"><div class="field"><label>Fee/term</label><input name="fee" inputmode="decimal"></div><div class="field"><label>AM</label><input type="time" name="am_time"></div><div class="field"><label>PM</label><input type="time" name="pm_time"></div></div>
+  <div class="field"><label>Stops</label><input name="stops" placeholder="Stop 1 → Stop 2 → School"></div></div><div class="mf"><button type="button" class="btn" data-dlg-close>Cancel</button><button class="btn pri">Add route</button></div></form></div>
+<div class="dlg" id="dlg-vehicle" hidden role="dialog" aria-modal="true" aria-labelledby="dlg-vehicle-t" data-add="＋ Add vehicle"><form class="box" method="post"><?= csrf_field() ?><div class="mh"><b id="dlg-vehicle-t">Add vehicle</b><button type="button" class="btn sm ghost dlgx" data-dlg-close aria-label="Close">✕</button></div><div class="mb"><input type="hidden" name="do" value="vehicle">
+  <div class="grid g2"><div class="field"><label class="req">Reg. no.</label><input name="reg_no" required placeholder="GT-1234-22"></div><div class="field"><label class="req">Seats</label><input type="number" name="seats" min="1" required></div>
+  <div class="field"><label>Make/model</label><input name="make"></div><div class="field"><label>Driver</label><select name="driver_id"><?= opt($drivers, '', 'id', 'name', '—') ?></select></div>
+  <div class="field"><label>Insurance expiry</label><input type="date" name="insurance_expiry"></div><div class="field"><label>Roadworthy expiry</label><input type="date" name="roadworthy_expiry"></div>
+  <div class="field"><label>Next service</label><input type="date" name="next_service"></div><input type="hidden" name="status" value="Active"></div></div><div class="mf"><button type="button" class="btn" data-dlg-close>Cancel</button><button class="btn pri">Add vehicle</button></div></form></div>
+</div>
+<?php endif; ?>
