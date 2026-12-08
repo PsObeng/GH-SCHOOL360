@@ -878,3 +878,23 @@ form[data-live-school] input.lv-bad{border-color:var(--bad,#ce1126);box-shadow:0
 .card.setrow>.row{min-width:max-content}
 .card.setrow>p{max-width:520px}
 .card.setrow>.row>input[name=name]{flex:0 0 78px;width:78px;min-width:0;max-width:none}
+/* Years & terms: the right-hand column is a little wider so the holiday row shows its full "e.g. Independence Day" hint */
+#view .grid.g2.calgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)!important}
+.card.setrow>.row>input[name=name]{flex:0 0 auto;width:15ch;font-size:12.5px}
+.card.setrow>.row>input[name=name]{flex:0 0 146px;width:146px}
+.card.setrow>.row>input[name=name]{flex:0 0 150px;width:150px}
+.card.setrow{column-gap:8px}.card.setrow>.row{gap:5px}
+#view .grid.g2.calgrid .t td:first-child{white-space:nowrap}
+/* =====================================================================
+   Sidebar: the current page is a tab joined to the page (as Starlink 360 and Elites Cabinet) — page-coloured,
+   reaching the menu edge, with curved inner corners above and below so the menu curves into the page.
+   ===================================================================== */
+#side nav{padding-right:0;scrollbar-width:none;-ms-overflow-style:none}
+#side nav::-webkit-scrollbar{width:0;height:0;display:none}
+#side nav a{margin-right:8px}
+#side nav a.on{position:relative;margin-right:0;border:0;border-left:4px solid var(--gold);padding-left:7px;border-radius:999px 0 0 999px;color:var(--wine,#6e1423);font-weight:800;background:var(--bg);box-shadow:-3px 3px 8px rgba(0,0,0,.35);filter:none;transform:none}
+#side nav a.on:hover,#side nav a.on:active{filter:none;transform:none;box-shadow:-3px 3px 8px rgba(0,0,0,.35)}
+#side nav a.on .ic{opacity:1}
+#side nav a.on::before,#side nav a.on::after{content:"";position:absolute;right:0;width:14px;height:14px;background:transparent;pointer-events:none}
+#side nav a.on::before{top:-14px;border-bottom-right-radius:14px;box-shadow:5px 5px 0 5px var(--bg)}
+#side nav a.on::after{bottom:-14px;border-top-right-radius:14px;box-shadow:5px -5px 0 5px var(--bg)}

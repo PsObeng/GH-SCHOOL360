@@ -15,7 +15,7 @@
 </form>
 
 <?php elseif ($tab === 'calendar'): ?>
-<div class="grid g2">
+<div class="grid g2 calgrid">
 <div class="stack">
 <div class="card flush"><h2>Academic years</h2><table class="t"><tbody><?php foreach ($years as $y): ?><tr><td><b><?= e($y['name']) ?></b><br><span class="small"><?= fdate($y['start_date']) ?> – <?= fdate($y['end_date']) ?></span></td><td><?= pill($y['status']) ?></td>
 <td><?php if ($ed && $y['status'] === 'Planned'): ?><form method="post" data-confirm="Activate <?= e($y['name']) ?>? The current year closes and pupils move into the classes set by their applied promotions. This cannot be undone."><?= csrf_field() ?><input type="hidden" name="do" value="activate_year"><input type="hidden" name="year_id" value="<?= $y['id'] ?>"><button class="btn sm pri">Activate year</button></form><?php endif; ?></td></tr><?php endforeach; ?></tbody></table></div>
@@ -28,7 +28,7 @@
   <div class="field"><label>Year</label><select name="year_id"><?= opt($years, '') ?></select></div><div class="field"><label>Name</label><select name="name"><?= opt(['Term 1', 'Term 2', 'Term 3'], 'Term 1') ?></select></div><div class="field"><label>Fees due</label><input type="date" name="fee_due"></div>
   <div class="field"><label class="req">Starts</label><input type="date" name="start_date" required></div><div class="field"><label class="req">Ends</label><input type="date" name="end_date" required></div><div></div>
   <div class="field"><label>Mid-term from</label><input type="date" name="mid_break_from"></div><div class="field"><label>Mid-term to</label><input type="date" name="mid_break_to"></div></div></div><div class="mf"><button type="button" class="btn" data-dlg-close>Cancel</button><button class="btn pri">Add term</button></div></form></div>
-<form class="card stack setrow" method="post"><?= csrf_field() ?><input type="hidden" name="do" value="holiday"><h3>Public holiday / closure</h3><div class="row"><input type="date" name="hdate" required aria-label="Date"><input name="name" placeholder="Name" title="Holiday or closure name, e.g. Farmers’ Day" required aria-label="Holiday name"><button class="btn">Add</button></div>
+<form class="card stack setrow" method="post"><?= csrf_field() ?><input type="hidden" name="do" value="holiday"><h3>Public holiday / closure</h3><div class="row"><input type="date" name="hdate" required aria-label="Date"><input name="name" placeholder="e.g. Independence Day" title="Holiday or closure name, e.g. Independence Day" required aria-label="Holiday name"><button class="btn">Add</button></div>
   <ul class="plain small"><?php foreach ($holidays as $h): ?><li><?= fdate($h['hdate']) ?> — <?= e($h['name']) ?></li><?php endforeach; ?></ul></form>
 </div><?php endif; ?>
 </div>
