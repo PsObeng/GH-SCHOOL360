@@ -420,3 +420,15 @@
   }
   draw();
 })();
+/* Sidebar school name stays on one row: a longer name shrinks just enough to fit under the crest. */
+(function () {
+  var n = document.querySelector('#side .brand .bname');
+  if (!n) return;
+  function fit() {
+    n.style.fontSize = '';
+    var b = n.closest('.brand'), cs = getComputedStyle(b), s = parseFloat(getComputedStyle(n).fontSize), box = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    while (box > 0 && n.scrollWidth > box && s > 10) { s -= 0.5; n.style.fontSize = s + 'px'; }
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();

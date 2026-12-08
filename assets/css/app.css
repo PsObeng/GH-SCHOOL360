@@ -850,3 +850,7 @@ div.tillform{display:flex;align-items:center}
 #bellBtn.ringing .bellic{animation:megaCall 1.3s ease-in-out infinite}
 @keyframes megaCall{0%,100%{transform:rotate(-12deg) translateY(0) scale(1)}25%{transform:rotate(0) translateY(-3px) scale(1.14)}50%{transform:rotate(12deg) translateY(0) scale(1)}75%{transform:rotate(0) translateY(-3px) scale(1.14)}}
 @media (prefers-reduced-motion:reduce){#bellBtn.ringing .bellic{animation-duration:2.6s}}
+/* Sidebar: the school name sits on one row under the crest at every width */
+#side .brand .bname{white-space:nowrap;max-width:100%}
+#side .brand .bname i{display:inline}
+#side .brand .bname i+i::before{content:" "}

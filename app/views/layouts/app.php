@@ -33,7 +33,7 @@ $years = $t ? rows('SELECT y.id, y.name, (SELECT GROUP_CONCAT(CONCAT_WS("|", tm.
 <body>
 <a class="skip" href="#view">Skip to content</a>
 <div id="app"><aside id="side" aria-label="Main navigation">
-  <div class="brand"><a href="<?= url($portal ? 'portal' : 'app') ?>"><img class="logo" src="<?= asset('img/crest.svg') ?>" alt="School crest"></a><div><b class="bname"><?= two_lines(school('school_name')) ?></b><small class="proj">GH-SCHOOL360</small></div>
+  <div class="brand"><a href="<?= url($portal ? 'portal' : 'app') ?>"><img class="logo" src="<?= asset('img/crest.svg') ?>" alt="School crest"></a><div><b class="bname"><?= e(school('school_name')) ?></b><small class="proj">GH-SCHOOL360</small></div>
     <button class="sideclose" id="sideX" type="button" aria-label="Close menu" title="Close menu">✕</button></div>
   <nav id="nav">
     <?php foreach ($portal ? $portalNav : app_nav() as $group => $items): if (!$items) continue; ?>
