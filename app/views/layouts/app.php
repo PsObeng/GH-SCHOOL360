@@ -33,7 +33,7 @@ $years = $t ? rows('SELECT y.id, y.name, (SELECT GROUP_CONCAT(CONCAT_WS("|", tm.
 <body>
 <a class="skip" href="#view">Skip to content</a>
 <div id="app"><aside id="side" aria-label="Main navigation">
-  <div class="brand"><a href="<?= url($portal ? 'portal' : 'app') ?>"><img class="logo" src="<?= asset('img/crest.svg') ?>" alt="School crest"></a><div><b class="bname"><?= e(school('school_name')) ?></b><small class="proj">GH-SCHOOL360</small></div>
+  <div class="brand"><a href="<?= url($portal ? 'portal' : 'app') ?>"><img class="logo" src="<?= asset('img/crest.svg') ?>" alt="School crest"></a><div><b class="bname" data-sv="school_name"><?= e(school('school_name')) ?></b><small class="proj">GH-SCHOOL360</small></div>
     <button class="sideclose" id="sideX" type="button" aria-label="Close menu" title="Close menu">✕</button></div>
   <nav id="nav">
     <?php foreach ($portal ? $portalNav : app_nav() as $group => $items): if (!$items) continue; ?>
@@ -61,7 +61,7 @@ $years = $t ? rows('SELECT y.id, y.name, (SELECT GROUP_CONCAT(CONCAT_WS("|", tm.
     </div>
     <div class="hpill clock lcd" aria-live="off"><span class="lcdw"><span class="ghost" aria-hidden="true">88:88:88</span><b id="clkT"><?= date('H') ?><i>:</i><?= date('i') ?><i>:</i><?= date('s') ?></b></span><small id="clkD"><?= date('l, j F Y') ?></small></div>
   </div>
-  <div class="titleblock hpill name lcd"><div class="school3d"><span class="full"><?= e(school('school_name')) ?></span><span class="short"><?= e(school('school_short')) ?></span></div><div class="motto">“<?= e(school('motto')) ?>” · <?= e(school('address')) ?></div></div>
+  <div class="titleblock hpill name lcd"><div class="school3d"><span class="full" data-sv="school_name"><?= e(school('school_name')) ?></span><span class="short" data-sv="school_short"><?= e(school('school_short')) ?></span></div><div class="motto">“<span data-sv="motto"><?= e(school('motto')) ?></span>” · <span data-sv="address"><?= e(school('address')) ?></span></div></div>
   <div class="side-r">
     <?php if (can('com.view')): ?>
     <div class="wrap-ch"><a class="hpill chpill sms" href="<?= url('app/communication') ?>" title="SMS — <?= $smsToday ?> today<?= $smsWait ? ", $smsWait awaiting approval" : '' ?>"><span class="chico">✉</span><span class="un"><b><?= $smsToday ?></b><small>SMS</small></span><?php if ($smsWait): ?><i class="chbad"><?= $smsWait > 9 ? '9+' : $smsWait ?></i><?php endif; ?></a></div>

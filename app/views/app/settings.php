@@ -3,7 +3,8 @@
 <nav class="tabs"><?php foreach (['school' => 'School details', 'calendar' => 'Years & terms', 'rules' => 'Rules', 'grading' => 'Grading scales'] as $k => $l): ?><a href="?tab=<?= $k ?>"<?= $tab === $k ? ' aria-current="page"' : '' ?>><?= $l ?></a><?php endforeach; ?></nav>
 
 <?php if ($tab === 'school'): ?>
-<form class="card stack" method="post"><?= csrf_field() ?><input type="hidden" name="do" value="school">
+<form class="card stack" method="post"<?= $ed ? ' data-live-school' : '' ?>><?= csrf_field() ?><input type="hidden" name="do" value="school">
+  <?php if ($ed): ?><p class="small muted livehint">Changes show across the system as you type and are saved as soon as you leave each box. <span class="livestat" aria-live="polite"></span></p><?php endif; ?>
   <div class="grid g3">
   <?php foreach (['school_name' => 'School name', 'school_short' => 'Short name (SMS sender text)', 'motto' => 'Motto', 'address' => 'Postal address', 'region' => 'Region', 'district' => 'District', 'gps' => 'GhanaPost GPS', 'phone' => 'Phone', 'email' => 'Email', 'emis_code' => 'GES EMIS code', 'head_name' => 'Headteacher', 'proprietor_name' => 'Proprietor', 'momo_merchant' => 'MoMo merchant number'] as $k => $l): ?>
     <div class="field"><label for="s_<?= $k ?>"><?= e($l) ?></label><input id="s_<?= $k ?>" name="<?= $k ?>" value="<?= e(school($k)) ?>"<?= $dis ?>></div>

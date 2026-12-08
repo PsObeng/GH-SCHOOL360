@@ -562,6 +562,17 @@ function page_settings(?int $id): void
     if (is_post()) {
         must('set.edit');
         $do = input('do');
+        if ($do === 'school_live') {
+            // School details save one field at a time as soon as the user leaves it; the page answers in JSON
+            $k = (string) input('field'); $v = trim((string) input('value', ''));
+            $keys = ['school_name', 'school_short', 'motto', 'address', 'region', 'district', 'gps', 'phone', 'email', 'emis_code', 'head_name', 'proprietor_name', 'bank_details', 'momo_merchant'];
+            header('Content-Type: application/json');
+            if (!in_array($k, $keys, true)) { http_response_code(422); echo json_encode(['ok' => false, 'error' => 'Unknown field.']); exit; }
+            if ($k === 'gps' && $v !== '' && !gps_ok($v)) { http_response_code(422); echo json_encode(['ok' => false, 'error' => 'GhanaPost GPS must look like XX-0000-0000.']); exit; }
+            if (in_array($k, ['school_name', 'school_short'], true) && $v === '') { http_response_code(422); echo json_encode(['ok' => false, 'error' => 'This cannot be blank.']); exit; }
+            if ($v !== (string) school($k)) { $old = school($k); set_setting($k, $v); audit('update', 'settings', 'school', [$k => $old], [$k => $v]); }
+            echo json_encode(['ok' => true, 'field' => $k, 'value' => $v]); exit;
+        }
         if ($do === 'school') {
             $keys = ['school_name', 'school_short', 'motto', 'address', 'region', 'district', 'gps', 'phone', 'email', 'emis_code', 'head_name', 'proprietor_name', 'bank_details', 'momo_merchant'];
             attempt(function () use ($keys) {

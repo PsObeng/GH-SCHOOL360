@@ -854,3 +854,8 @@ div.tillform{display:flex;align-items:center}
 #side .brand .bname{white-space:nowrap;max-width:100%}
 #side .brand .bname i{display:inline}
 #side .brand .bname i+i::before{content:" "}
+/* Settings › School details live saving */
+.livehint{margin:0}
+.livestat{font-weight:700;margin-left:6px}.livestat.ok{color:var(--ok,#006b3f)}.livestat.bad{color:var(--bad,#ce1126)}
+form[data-live-school] input.lv-ok{border-color:var(--ok,#006b3f);box-shadow:0 0 0 2px rgba(0,107,63,.15)}
+form[data-live-school] input.lv-bad{border-color:var(--bad,#ce1126);box-shadow:0 0 0 2px rgba(206,17,38,.15)}

@@ -432,3 +432,39 @@
   fit();
   window.addEventListener('resize', fit);
 })();
+
+/* Settings › School details: what you type shows at once wherever that detail appears on the page
+   (header, side menu, motto line, tab title), and each box saves itself as soon as you leave it. */
+(function () {
+  var form = document.querySelector('form[data-live-school]');
+  if (!form) return;
+  var stat = form.querySelector('.livestat');
+  var csrf = form.querySelector('input[name="_csrf"]');
+  var titleShort = document.title.split(' · ');
+  function say(msg, cls) { if (!stat) return; stat.textContent = msg; stat.className = 'livestat ' + (cls || ''); }
+  function show(key, val) {
+    var els = document.querySelectorAll('[data-sv="' + key + '"]');
+    for (var i = 0; i < els.length; i++) els[i].textContent = val;
+    if (key === 'school_short' && titleShort.length >= 3) { titleShort[1] = val; document.title = titleShort.join(' · '); }
+    if (key === 'school_name' || key === 'school_short') window.dispatchEvent(new Event('resize')); // re-fit header and side-menu name
+  }
+  var saved = {};
+  var boxes = form.querySelectorAll('input[name]:not([type=hidden])');
+  for (var i = 0; i < boxes.length; i++) (function (inp) {
+    saved[inp.name] = inp.value;
+    inp.addEventListener('input', function () { show(inp.name, inp.value); inp.classList.remove('lv-ok', 'lv-bad'); });
+    inp.addEventListener('change', function () {
+      if (inp.value.trim() === saved[inp.name]) return;
+      var body = new FormData();
+      body.append('_csrf', csrf ? csrf.value : ''); body.append('do', 'school_live'); body.append('field', inp.name); body.append('value', inp.value);
+      say('Saving…');
+      fetch(location.href, { method: 'POST', body: body, credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Could not save — please try again.' }; }); })
+        .then(function (j) {
+          if (j.ok) { saved[inp.name] = j.value; inp.value = j.value; show(inp.name, j.value); inp.classList.add('lv-ok'); say('✔ Saved', 'ok'); }
+          else { inp.classList.add('lv-bad'); say('✖ ' + (j.error || 'Not saved'), 'bad'); }
+        })
+        .catch(function () { inp.classList.add('lv-bad'); say('✖ Not saved — check your connection.', 'bad'); });
+    });
+  })(boxes[i]);
+})();
